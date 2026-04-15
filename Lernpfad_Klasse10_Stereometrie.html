@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernpfad – Klassenarbeit Mathematik Klasse 10</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}]})"></script>
+<style>
+  :root {
+    --main: #1e2a38;
+    --accent: #6c7a89;
+    --teal: #00695c;
+    --teal-light: #e0f2f1;
+    --gold: #f9a825;
+    --gold-light: #fff8e1;
+    --green: #2e7d32;
+    --green-light: #e8f5e9;
+    --blue: #1565c0;
+    --blue-light: #e3f2fd;
+    --warn: #b71c1c;
+    --warn-light: #ffebee;
+    --border: #d9dee5;
+    --bg: #f7f8fa;
+    --white: #ffffff;
+    --text: #222222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+  }
+  header {
+    background: var(--main);
+    color: white;
+    padding: 2rem 2.5rem 1.5rem;
+  }
+  header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 0.3rem; }
+  header p { color: #a8b8c8; font-size: 0.95rem; }
+  .badge {
+    display: inline-block;
+    padding: 0.15em 0.55em;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-left: 0.3em;
+  }
+  .abi { background: #2e7d32; color: white; }
+  .abii { background: #e65100; color: white; }
+  .abiii { background: #6a1b9a; color: white; }
+
+  nav.toc {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 2.5rem;
+    max-width: 900px;
+  }
+  nav.toc h2 { font-size: 0.95rem; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 0.7rem; }
+  nav.toc ol { padding-left: 1.3rem; }
+  nav.toc li { margin-bottom: 0.25rem; }
+  nav.toc a { color: var(--main); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  main { max-width: 900px; margin: 0 2.5rem 3rem; }
+
+  section.topic { margin-bottom: 3rem; }
+  section.topic h2 {
+    font-size: 1.3rem;
+    color: var(--main);
+    border-bottom: 2px solid var(--main);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .lead { color: var(--accent); margin-bottom: 1rem; font-size: 0.95rem; }
+
+  /* Cheatsheet */
+  .cheatsheet {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .cheatsheet h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--teal);
+    border-bottom: 1px solid var(--teal-light);
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.8rem;
+  }
+  .cheatsheet h4 { font-size: 0.92rem; color: var(--main); margin: 0.9rem 0 0.4rem; }
+  .rule {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 4px 4px 0;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.93rem;
+  }
+  .rule .label { font-weight: 700; color: var(--teal); display: block; margin-bottom: 0.2rem; }
+
+  /* Procedure */
+  .procedure {
+    background: var(--blue-light);
+    border: 1px solid #90caf9;
+    border-radius: 6px;
+    padding: 1rem 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  .procedure h3 {
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 0.7rem;
+  }
+  .step-row { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.15rem; }
+  .step-label {
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    width: 1.4em; height: 1.4em;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+  }
+  .step-title { font-weight: 600; color: var(--main); }
+  .step-work { margin: 0.1rem 0 0.4rem 2rem; }
+  .note { font-size: 0.88rem; color: #555; margin: 0.15rem 0 0.4rem 2rem; }
+  .note.warn { color: var(--warn); background: var(--warn-light);
+    border-left: 3px solid var(--warn); padding: 0.3rem 0.6rem;
+    border-radius: 0 3px 3px 0; }
+
+  /* Task */
+  .task {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--main);
+    border-radius: 0 0 6px 6px;
+    padding: 1rem 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .task h3 { font-size: 0.97rem; font-weight: 700; color: var(--main); margin-bottom: 0.5rem; }
+  .task p, .task ul, .task ol { margin-bottom: 0.5rem; }
+  .task ul, .task ol { padding-left: 1.3rem; }
+
+  details { margin-top: 0.6rem; }
+  details summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    user-select: none;
+    display: inline-block;
+    margin-right: 0.4rem;
+    margin-bottom: 0.2rem;
+  }
+  details.hint summary { background: var(--gold-light); color: #7b6000; border: 1px solid var(--gold); }
+  details.steps summary { background: var(--green-light); color: var(--green); border: 1px solid #a5d6a7; }
+  details.result summary { background: var(--blue-light); color: var(--blue); border: 1px solid #90caf9; }
+  details[open] summary { margin-bottom: 0.5rem; }
+  .hint-body { background: var(--gold-light); border-left: 3px solid var(--gold);
+    padding: 0.5rem 0.8rem; border-radius: 0 4px 4px 0; margin-bottom: 0.4rem; font-size: 0.92rem; }
+  .steps-body { background: var(--green-light); border-left: 3px solid #66bb6a;
+    padding: 0.6rem 0.9rem; border-radius: 0 4px 4px 0; margin-bottom: 0.4rem; font-size: 0.92rem; }
+  .result-body { background: var(--blue-light); border-left: 3px solid #42a5f5;
+    padding: 0.5rem 0.8rem; border-radius: 0 4px 4px 0; font-size: 0.93rem; font-weight: 600; }
+
+  /* Lernziel-Box */
+  .lernziele {
+    background: #f3e5f5;
+    border: 1px solid #ce93d8;
+    border-left: 4px solid #8e24aa;
+    border-radius: 6px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.93rem;
+  }
+  .lernziele h4 { font-size: 0.88rem; color: #6a1b9a; text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .lernziele ul { padding-left: 1.3rem; margin: 0; }
+  .lernziele li { margin-bottom: 0.2rem; }
+
+  /* Selbstcheck-Box */
+  .selbstcheck {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    padding: 0.8rem 1.2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+  }
+  .selbstcheck h4 { font-size: 0.88rem; color: #2e7d32; text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+
+  /* Tip-box */
+  .tip-box {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1rem 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  .tip-box h3 { font-size: 0.97rem; color: #7b6000; font-weight: 700; margin-bottom: 0.5rem; }
+
+  footer { text-align: center; color: var(--accent); font-size: 0.83rem;
+    padding: 1.5rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+
+  @media(max-width: 700px) {
+    main, nav.toc { margin-left: 1rem; margin-right: 1rem; }
+    header { padding: 1.2rem 1rem; }
+  }
+  @media print {
+    details { display: none; }
+    .tip-box { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Lernpfad: Klassenarbeit Mathematik – Klasse 10</h1>
+  <p>Ernst-Barlach-Gymnasium Schönberg &nbsp;·&nbsp; Schuljahr 2025/26 &nbsp;·&nbsp;
+     Themen: Koordinaten im $\mathbb{R}^3$ · Stereometrie · Sinus- und Kosinussatz</p>
+</header>
+
+<div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem 1.5rem;margin:1.5rem 2.5rem 0.8rem;max-width:900px;font-size:0.94rem;color:#444;">
+  Dieser Lernpfad bereitet dich Schritt für Schritt auf die Klassenarbeit vor. Jedes Thema startet mit einem <strong>Formel-Spickzettel</strong>, gefolgt von einer <strong>Ablauf-Box</strong> (wie gehe ich vor?) und passenden <strong>Übungsaufgaben</strong> mit aufklappbaren Tipps, Lösungsschritten und Ergebnissen. Arbeite die Themen der Reihe nach durch und nutze die <strong>Selbstchecks</strong> am Ende jeder Sektion, um deinen Lernstand zu prüfen.
+</div>
+
+<nav class="toc">
+  <h2>Inhaltsverzeichnis</h2>
+  <ol>
+    <li><a href="#r3">Koordinaten im $\mathbb{R}^3$</a> – Einzeichnen, Ablesen, Klassifikation, Spiegelung</li>
+    <li><a href="#stereo">Stereometrie</a> – Pyramide, Pyramidenstumpf, Oberfläche</li>
+    <li><a href="#trig">Sinus- und Kosinussatz</a> – Winkel- und Seitenberechnungen</li>
+    <li><a href="#weitere">Weitere Körperstümpfe &amp; Halbkugel</a> – Kegelstumpf, Halbkugel, Formeln</li>
+    <li><a href="#zusammen">Zusammengesetzte Körper</a> – Reagenzglas, Turm, Zylinder+Kegel</li>
+    <li><a href="#mix">Gemischte Übungsaufgaben</a></li>
+    <li><a href="#tipps">Last-Minute-Tipps</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- THEMA 1: Koordinaten im R³                                   -->
+<!-- ============================================================ -->
+<section class="topic" id="r3">
+<h2>1 · Koordinaten im $\mathbb{R}^3$</h2>
+<p class="lead">Du lernst, Punkte im dreidimensionalen Koordinatensystem einzuzeichnen, abzulesen und nach ihrer Lage zu klassifizieren. Außerdem: Spiegelung an Koordinatenebenen und Ecken eines Quaders bestimmen.</p>
+
+<div class="lernziele">
+  <h4>Ich kann …</h4>
+  <ul>
+    <li>Punkte im $\mathbb{R}^3$ einzeichnen und mit Hilfslinien eindeutig darstellen.</li>
+    <li>entscheiden, ob ein Punkt auf einer Achse, in einer Ebene oder in einem Oktanten liegt.</li>
+    <li>einen Punkt an den drei Koordinatenebenen spiegeln.</li>
+    <li>alle Ecken eines achsenparallelen Quaders systematisch angeben.</li>
+  </ul>
+</div>
+
+<div class="cheatsheet">
+  <h3>📐 Formel-Spickzettel</h3>
+  <h4>Koordinatenachsen</h4>
+  <div class="rule">
+    <span class="label">$x$-Achse</span>
+    Bedingung: $y = 0$ und $z = 0$; Beispiel: $A(3\mid 0\mid 0)$
+  </div>
+  <div class="rule">
+    <span class="label">$y$-Achse</span>
+    Bedingung: $x = 0$ und $z = 0$; Beispiel: $B(0\mid 5\mid 0)$
+  </div>
+  <div class="rule">
+    <span class="label">$z$-Achse</span>
+    Bedingung: $x = 0$ und $y = 0$; Beispiel: $C(0\mid 0\mid 7)$
+  </div>
+  <h4>Koordinatenebenen</h4>
+  <div class="rule">
+    <span class="label">$xy$-Ebene</span>
+    Bedingung: $z = 0$ (beide Achsen in der Ebene liegen im Namen)
+  </div>
+  <div class="rule">
+    <span class="label">$xz$-Ebene</span>
+    Bedingung: $y = 0$
+  </div>
+  <div class="rule">
+    <span class="label">$yz$-Ebene</span>
+    Bedingung: $x = 0$
+  </div>
+  <h4>Oktanten</h4>
+  <div class="rule">
+    Ein Punkt liegt in einem <b>Oktanten</b>, wenn keine Koordinate null ist. Die drei Koordinatenebenen teilen den Raum in <b>8 Oktanten</b> – beschrieben durch das Vorzeichen-Tripel $(x \mid y \mid z)$:
+  </div>
+  <table style="width:100%;border-collapse:collapse;font-size:0.92em;margin:0.5em 0 0.8em 0;">
+    <thead>
+      <tr style="background:#1a2a3a;color:#fff;">
+        <th style="padding:5px 10px;text-align:center;">Oktant</th>
+        <th style="padding:5px 10px;text-align:center;">$x$</th>
+        <th style="padding:5px 10px;text-align:center;">$y$</th>
+        <th style="padding:5px 10px;text-align:center;">$z$</th>
+        <th style="padding:5px 10px;text-align:left;">Vorzeichen-Tripel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#f0f4f8;">
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">I</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;">$(+\mid+\mid+)$</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">II</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;">$(-\mid+\mid+)$</td>
+      </tr>
+      <tr style="background:#f0f4f8;">
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">III</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;">$(-\mid-\mid+)$</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">IV</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;">$(+\mid-\mid+)$</td>
+      </tr>
+      <tr style="background:#f0f4f8;">
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">V</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;">$(+\mid+\mid-)$</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">VI</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;">$(-\mid+\mid-)$</td>
+      </tr>
+      <tr style="background:#f0f4f8;">
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">VII</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;">$(-\mid-\mid-)$</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 10px;text-align:center;font-weight:bold;">VIII</td>
+        <td style="padding:4px 10px;text-align:center;">$+$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;text-align:center;">$-$</td>
+        <td style="padding:4px 10px;">$(+\mid-\mid-)$</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="rule" style="margin-top:0;">
+    <b>Merkhilfe:</b> Oktant I–IV liegen in der oberen Hälfte ($z>0$), V–VIII in der unteren ($z<0$). Innerhalb jeder Hälfte folgt die Nummerierung dem 2D-Quadrantenschema (wie in der $xy$-Ebene).
+  </div>
+  <h4>Spiegelung an Koordinatenebenen</h4>
+  <div class="rule">
+    <span class="label">Spiegelung an $xy$-Ebene</span>
+    $z$-Koordinate negieren: $P(a\mid b\mid c) \;\to\; P'(a\mid b\mid -c)$
+  </div>
+  <div class="rule">
+    <span class="label">Spiegelung an $xz$-Ebene</span>
+    $y$-Koordinate negieren: $P(a\mid b\mid c) \;\to\; P'(a\mid -b\mid c)$
+  </div>
+  <div class="rule">
+    <span class="label">Spiegelung an $yz$-Ebene</span>
+    $x$-Koordinate negieren: $P(a\mid b\mid c) \;\to\; P'(-a\mid b\mid c)$
+  </div>
+  <h4>Merkregel: Welche Koordinate wird negiert?</h4>
+  <div class="rule">
+    Die Koordinate, die <b>senkrecht</b> auf der Spiegelungsebene steht, wird negiert.<br>
+    Die $xy$-Ebene hat $z$ als Normalenrichtung → $z$ wird negiert.
+  </div>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Punkt im Schrägbild einzeichnen</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">$x$-Richtung abtragen.</span></p>
+  <p class="step-work">Vom Ursprung entlang der $x$-Achse (schräg nach vorn-links) die $x$-Koordinate abzählen.</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">$y$-Richtung abtragen.</span></p>
+  <p class="step-work">Von dort horizontal nach rechts die $y$-Koordinate abzählen.</p>
+  <p class="step-row"><span class="step-label">3</span><span class="step-title">$z$-Richtung abtragen.</span></p>
+  <p class="step-work">Von dort senkrecht nach oben die $z$-Koordinate abzählen. Das ist der gesuchte Punkt.</p>
+  <p class="step-row"><span class="step-label">4</span><span class="step-title">Hilfslinien einzeichnen.</span></p>
+  <p class="step-work">Gestrichelte Linien zu den Achsen zeigen die Koordinaten eindeutig.</p>
+  <p class="note warn">Ohne Hilfslinien ist ein Schrägbild mehrdeutig! Verschiedene Punkte können im Bild übereinanderliegen.</p>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Punkt klassifizieren (Achse / Ebene / Oktant)</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">Nullen zählen.</span></p>
+  <p class="step-work">Wie viele Koordinaten sind null?</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">Entscheidung treffen.</span></p>
+  <p class="step-work">
+    2 Nullen → Achse (die nicht-null-Koordinate bestimmt, welche Achse)<br>
+    1 Null → Koordinatenebene (die Null-Koordinate bestimmt, welche Ebene)<br>
+    0 Nullen → Oktant (beschreibe die Vorzeichen)
+  </p>
+  <p class="note warn">Liegt ein Punkt z.B. auf der $y$-Achse, liegt er automatisch auch in der $xy$-Ebene und in der $yz$-Ebene! Achsen haben Vorrang in der Klassifikation.</p>
+</div>
+
+<!-- Aufgabe R3-1 -->
+<div class="task">
+  <h3>Aufgabe 1: Punkte klassifizieren <span class="badge abi">AB I</span></h3>
+  <p>Entscheiden Sie für jeden Punkt, ob er auf einer Koordinatenachse, in einer Koordinatenebene oder in einem Oktanten liegt. Geben Sie die Achse/Ebene bzw. das Vorzeichen-Tripel an.</p>
+  <p>$$W_1(0\mid 3\mid 0),\quad W_2(4\mid 0\mid -2),\quad W_3(0\mid 0\mid 5),\quad W_4(-1\mid 2\mid 3),\quad W_5(0\mid -4\mid 0),\quad W_6(2\mid 3\mid 0)$$</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Zähle für jeden Punkt, wie viele Koordinaten gleich null sind: 2 Nullen → Achse, 1 Null → Ebene, 0 Nullen → Oktant.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">$W_1(0\mid 3\mid 0)$: zwei Nullen</span></p>
+      <p class="step-work">Nicht-null-Koordinate ist $y=3$ → liegt auf der $y$-Achse.</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">$W_2(4\mid 0\mid -2)$: eine Null</span></p>
+      <p class="step-work">$y=0$ → liegt in der $xz$-Ebene.</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">$W_3(0\mid 0\mid 5)$: zwei Nullen</span></p>
+      <p class="step-work">Nicht-null-Koordinate ist $z=5$ → liegt auf der $z$-Achse.</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">$W_4(-1\mid 2\mid 3)$: keine Null</span></p>
+      <p class="step-work">Oktant mit Vorzeichen $(-\mid +\mid +)$.</p>
+      <p class="step-row"><span class="step-label">5</span><span class="step-title">$W_5(0\mid -4\mid 0)$: zwei Nullen</span></p>
+      <p class="step-work">Nicht-null-Koordinate ist $y=-4$ → liegt auf der negativen $y$-Achse.</p>
+      <p class="step-row"><span class="step-label">6</span><span class="step-title">$W_6(2\mid 3\mid 0)$: eine Null</span></p>
+      <p class="step-work">$z=0$ → liegt in der $xy$-Ebene.</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe R3-2 -->
+<div class="task">
+  <h3>Aufgabe 2: Spiegelung <span class="badge abi">AB I</span></h3>
+  <p>Gegeben ist der Punkt $K(5\mid -2\mid 3)$. Bestimmen Sie die Koordinaten der Bildpunkte nach den folgenden Spiegelungen:</p>
+  <ul>
+    <li>(i) Spiegelung an der $xy$-Ebene $\;\Rightarrow K_1$</li>
+    <li>(ii) Spiegelung an der $xz$-Ebene $\;\Rightarrow K_2$</li>
+    <li>(iii) Spiegelung an der $yz$-Ebene $\;\Rightarrow K_3$</li>
+  </ul>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Die Ebene, an der gespiegelt wird, gibt im Namen die zwei Koordinaten an, die <em>gleich bleiben</em>. Die dritte wird negiert.</div>
+  </details>
+  <details class="result">
+    <summary>✔ Ergebnis</summary>
+    <div class="result-body">$K_1(5\mid -2\mid -3)$, $\quad K_2(5\mid 2\mid 3)$, $\quad K_3(-5\mid -2\mid 3)$</div>
+  </details>
+</div>
+
+<!-- Aufgabe R3-3 -->
+<div class="task">
+  <h3>Aufgabe 3: Ecken eines Quaders bestimmen <span class="badge abii">AB II</span></h3>
+  <p>Ein achsenparalleler Quader hat die drei Ecken $A(0\mid 0\mid 0)$, $B(5\mid 0\mid 0)$ und $C(0\mid 3\mid 0)$. Die Höhe des Quaders (in $z$-Richtung) beträgt $4$.</p>
+  <ol>
+    <li>Geben Sie die Koordinaten aller acht Ecken an.</li>
+    <li>Welche Ecken liegen in der $xz$-Ebene? Begründen Sie mit der Koordinatenbedingung.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Ein achsenparalleler Quader mit Ecke im Ursprung hat die Form: $x \in [0;\,l_x]$, $y \in [0;\,l_y]$, $z \in [0;\,l_z]$. Die 8 Ecken entstehen durch alle Kombinationen der Extremwerte.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Maße ablesen.</span></p>
+      <p class="step-work">$l_x = 5$, $l_y = 3$, $l_z = 4$. Der Quader liegt im Bereich $[0;5]\times[0;3]\times[0;4]$.</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Alle 8 Ecken aufzählen.</span></p>
+      <p class="step-work">
+        Boden ($z=0$): $A(0|0|0)$, $B(5|0|0)$, $C(0|3|0)$, $D(5|3|0)$<br>
+        Deckel ($z=4$): $E(0|0|4)$, $F(5|0|4)$, $G(0|3|4)$, $H(5|3|4)$
+      </p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Ecken in der $xz$-Ebene.</span></p>
+      <p class="step-work">Bedingung: $y=0$. Das gilt für $A$, $B$, $E$, $F$.</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe R3-4 -->
+<div class="task">
+  <h3>Aufgabe 4: Mehrdeutigkeit im Schrägbild begründen <span class="badge abiii">AB III</span></h3>
+  <p>Erklären Sie, warum man aus einem Schrägbild <em>ohne Hilfslinien</em> die Koordinaten eines Punktes im Allgemeinen nicht eindeutig ablesen kann. Geben Sie ein konkretes Beispiel an, bei dem zwei verschiedene Punkte im Bild am gleichen Ort erscheinen.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">In einer Kavalierprojektion wird die Tiefe ($x$-Richtung) verkürzt und schräg abgebildet. Ein Punkt, der „weiter hinten" liegt, kann durch einen anderen verdeckt werden.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Musterlösung (Ansatz)</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Grundidee.</span></p>
+      <p class="step-work">Im Schrägbild werden drei Dimensionen auf zwei Bilddimensionen projiziert. Dabei kann es vorkommen, dass verschiedene Raumpunkte denselben Bildpunkt haben.</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Beispiel.</span></p>
+      <p class="step-work">Die Punkte $P_1(2\mid 1\mid 3)$ und $P_2(0\mid 3\mid 1)$ können je nach Perspektive und Skalierung auf denselben Punkt im Bild abgebildet werden, wenn die Tiefenverschiebung durch die Lageunterschiede in $y$ und $z$ ausgeglichen wird.</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Lösung durch Hilfslinien.</span></p>
+      <p class="step-work">Gestrichelte Hilfslinien zu allen drei Achsen machen die Koordinaten eindeutig ablesbar, weil man erkennt, wo der Punkt auf jeder Achse „projiziert".</p>
+    </div>
+  </details>
+<div class="selbstcheck">
+  <h4>Selbstcheck Thema 1</h4>
+  <p>Bearbeite folgende Schnellaufgabe im Kopf: In welchem Oktanten liegt $P(-3\mid 2\mid -5)$? Wie lauten die Koordinaten des Spiegelbilds an der $xz$-Ebene?</p>
+  <details class="result">
+    <summary>✔ Lösung</summary>
+    <div class="result-body">Oktant $(-\mid +\mid -)$ = Oktant VI. Spiegelung an $xz$-Ebene: $y$ negieren → $P'(-3\mid -2\mid -5)$, Oktant VII.</div>
+  </details>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- THEMA 2: Stereometrie                                        -->
+<!-- ============================================================ -->
+<section class="topic" id="stereo">
+<h2>2 · Stereometrie – Pyramide und Pyramidenstumpf</h2>
+<p class="lead">Du berechnest Volumina und Oberflächen von Pyramiden und Pyramidenstümpfen und nutzt den Ähnlichkeitsfaktor, um Schnittmaße zu bestimmen.</p>
+
+<div class="lernziele">
+  <h4>Ich kann …</h4>
+  <ul>
+    <li>Volumen und Oberfläche einer quadratischen Pyramide berechnen.</li>
+    <li>die obere Grundkante $a_2$ eines Pyramidenstumpfes mit dem Strahlensatz bestimmen.</li>
+    <li>das Volumen eines Stumpfes als Differenz und mit der Stumpfformel berechnen.</li>
+    <li>die Seitenhöhe $h_s$ berechnen und zur Mantelfläche $A_M$ nutzen.</li>
+    <li>eine Oberflächenformel nach einer fehlenden Größe umstellen.</li>
+  </ul>
+</div>
+
+<div class="cheatsheet">
+  <h3>📐 Formel-Spickzettel</h3>
+  <h4>Bezeichnungen (Pyramidenstumpf)</h4>
+  <div class="rule">
+    $a_1$ = untere Grundkante (groß); $a_2$ = obere Grundkante (klein); $h$ = Stumpfhöhe<br>
+    $h_s$ = Seitenhöhe der Trapez-Seitenfläche; $s_K$ = Seitenkante (Spitze→Ecke)<br>
+    $A_G = a_1^2$ = Grundfläche; $A_D = a_2^2$ = Deckfläche; $A_M$ = Mantelfläche; $A_O$ = Gesamtoberfläche
+  </div>
+  <!-- Platzhalter: Eigene Abbildung des Pyramidenstumpfes hier einfügen -->
+
+  <h4>Pyramide (quadratische Grundfläche, Grundkante $a$, Höhe $h$)</h4>
+  <div class="rule">
+    <span class="label">Volumen</span>
+    $$V = \frac{1}{3} \cdot A_G \cdot h = \frac{1}{3} \cdot a^2 \cdot h$$
+  </div>
+  <div class="rule">
+    <span class="label">Seitenhöhe $h_s$ (Apothema)</span>
+    Höhe im Seiten­dreieck; rechtwinkliges Dreieck aus $h$ und $a/2$:
+    $$h_s = \sqrt{h^2 + \left(\frac{a}{2}\right)^2}$$
+  </div>
+  <div class="rule">
+    <span class="label">Seitenkante $s_K$</span>
+    Kante von Spitze zur Ecke der Grundfläche:
+    $$s_K = \sqrt{h^2 + \frac{a^2}{2}}$$
+  </div>
+  <div class="rule">
+    <span class="label">Mantelfläche / Gesamtoberfläche</span>
+    $A_M = 4 \cdot \tfrac{1}{2}\cdot a\cdot h_s = 2\,a\,h_s \qquad A_O = A_G + A_M = a^2 + 2\,a\,h_s$
+  </div>
+  <h4>Schnitt parallel zur Grundfläche</h4>
+  <div class="rule">
+    Gesamthöhe $H$, Schnitthöhe $h$ (von unten) → Pyramidion-Höhe $= H - h$:
+    $$\frac{a_2}{a_1} = \frac{H - h}{H} \qquad\Rightarrow\qquad a_2 = a_1 \cdot \frac{H-h}{H}$$
+  </div>
+  <h4>Pyramidenstumpf ($a_1, a_2, h$)</h4>
+  <div class="rule">
+    <span class="label">Stumpfformel (Volumen)</span>
+    $$V = \frac{h}{3}\left(A_G + A_D + \sqrt{A_G \cdot A_D}\right) = \frac{h}{3}\left(a_1^2 + a_2^2 + a_1 a_2\right)$$
+  </div>
+  <div class="rule">
+    <span class="label">Volumen (alternativ: Differenz)</span>
+    $V = V_{\text{gesamt}} - V_{\text{Pyramidion}}$
+  </div>
+  <div class="rule">
+    <span class="label">Seitenhöhe $h_s$ (Höhe der Trapez-Seitenfläche)</span>
+    $$h_s = \sqrt{h^2 + \left(\frac{a_1 - a_2}{2}\right)^2}$$
+  </div>
+  <div class="rule">
+    <span class="label">Mantelfläche / Gesamtoberfläche</span>
+    $$A_M = 4 \cdot \tfrac{1}{2}(a_1+a_2)\cdot h_s = 2(a_1+a_2)\,h_s$$
+    $$A_O = A_G + A_D + A_M = a_1^2 + a_2^2 + 2(a_1+a_2)\,h_s$$
+  </div>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Pyramidenstumpf berechnen</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">Gesamtpyramide beschreiben.</span></p>
+  <p class="step-work">Gegeben: Grundkante $a_1$, Gesamthöhe $H$. Der Schnitt liegt in der Höhe $h$ (von unten).</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">$a_2$ per Strahlensatz.</span></p>
+  <p class="step-work">$$a_2 = a_1 \cdot \frac{H - h}{H}$$</p>
+  <p class="note warn">$(H-h)$ ist die Höhe des Pyramidions (Rest <em>über</em> dem Schnitt), nicht $h$ selbst!</p>
+  <p class="step-row"><span class="step-label">3</span><span class="step-title">Volumina berechnen.</span></p>
+  <p class="step-work">$V_{\text{ges}} = \frac{1}{3}a_1^2\,H$, $\quad V_{\text{Pyr}} = \frac{1}{3}a_2^2\,(H-h)$, $\quad V_{\text{Stumpf}} = V_{\text{ges}} - V_{\text{Pyr}}$</p>
+  <p class="step-row"><span class="step-label">4</span><span class="step-title">Seitenhöhe $h_s$ der Stumpfseiten.</span></p>
+  <p class="step-work">$$h_s = \sqrt{h^2 + \left(\frac{a_1-a_2}{2}\right)^2}$$</p>
+  <p class="step-row"><span class="step-label">5</span><span class="step-title">Oberfläche $A_O$ berechnen.</span></p>
+  <p class="step-work">$$A_O = a_1^2 + a_2^2 + 2(a_1+a_2)\,h_s$$</p>
+</div>
+
+<!-- Aufgabe Stereo-1 -->
+<div class="task">
+  <h3>Aufgabe 5: Pyramide – Volumen und Oberfläche <span class="badge abi">AB I</span></h3>
+  <p>Eine quadratische Pyramide hat die Grundkante $a = 10\;\text{cm}$ und die Höhe $h = 12\;\text{cm}$.</p>
+  <ol>
+    <li>Berechnen Sie das Volumen der Pyramide.</li>
+    <li>Berechnen Sie die Seitenhöhe $h_s$ der Seitendreiecke.</li>
+    <li>Berechnen Sie die Gesamtoberfläche $A_O$.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Für die Seitenhöhe benutzt du das rechtwinklige Dreieck aus Pyramidenhöhe und halber Grundkante: $h_s = \sqrt{h^2 + (a/2)^2}$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Volumen.</span></p>
+      <p class="step-work">$$V = \frac{1}{3} \cdot 10^2 \cdot 12 = \frac{1200}{3} = 400\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Seitenhöhe.</span></p>
+      <p class="step-work">$$h_s = \sqrt{12^2 + 5^2} = \sqrt{144+25} = \sqrt{169} = 13\;\text{cm}$$</p>
+      <p class="note">Halbe Grundkante: $a/2 = 5\;\text{cm}$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Gesamtoberfläche.</span></p>
+      <p class="step-work">$A_M = 2 \cdot 10 \cdot 13 = 260\;\text{cm}^2$</p>
+      <p class="step-work">$$A_O = A_G + A_M = 100 + 260 = 360\;\text{cm}^2$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Stereo-2 -->
+<div class="task">
+  <h3>Aufgabe 6: Pyramidenstumpf – Volumen <span class="badge abii">AB II</span></h3>
+  <p>Eine quadratische Pyramide mit Grundkante $a_1 = 15\;\text{cm}$ und Gesamthöhe $H = 9\;\text{cm}$ wird in der Höhe $h = 6\;\text{cm}$ (von unten gemessen) parallel zur Grundfläche geschnitten.</p>
+  <ol>
+    <li>Bestimmen Sie per Strahlensatz die Grundkante $a_2$ des Pyramidions.</li>
+    <li>Berechnen Sie $V_{\text{Pyramidion}}$ und $V_{\text{Stumpf}}$.</li>
+    <li>Überprüfen Sie $V_{\text{Stumpf}}$ mit der Stumpfformel.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Das Pyramidion hat die Höhe $H - h = 9 - 6 = 3\;\text{cm}$. Strahlensatz: $\dfrac{a_2}{a_1} = \dfrac{H-h}{H}$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Strahlensatz.</span></p>
+      <p class="step-work">$$a_2 = 15 \cdot \frac{3}{9} = 5\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Volumen Pyramidion.</span></p>
+      <p class="step-work">$$V_{\text{Pyr}} = \frac{1}{3} \cdot 5^2 \cdot 3 = 25\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Volumen Stumpf (Differenz).</span></p>
+      <p class="step-work">$$V_{\text{ges}} = \frac{1}{3} \cdot 15^2 \cdot 9 = 675\;\text{cm}^3 \qquad V_{\text{Stumpf}} = 675 - 25 = 650\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Kontrolle mit Stumpfformel.</span></p>
+      <p class="step-work">$A_G = 225\;\text{cm}^2$, $A_D = 25\;\text{cm}^2$, $\sqrt{A_G\cdot A_D} = \sqrt{225\cdot 25} = 75\;\text{cm}^2$</p>
+      <p class="step-work">$$V = \frac{6}{3}(225 + 25 + 75) = 2 \cdot 325 = 650\;\text{cm}^3\;\checkmark$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Stereo-3 -->
+<div class="task">
+  <h3>Aufgabe 7: Pyramidenstumpf – Oberfläche $A_O$ <span class="badge abii">AB II</span></h3>
+  <p>Für den Stumpf aus Aufgabe 6 ($a_1 = 15\;\text{cm}$, $a_2 = 5\;\text{cm}$, $h = 6\;\text{cm}$) berechnen Sie $A_G$, $A_D$, $A_M$ und $A_O$.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Zuerst die Seitenhöhe $h_s$ berechnen: $h_s = \sqrt{h^2 + \left(\frac{a_1-a_2}{2}\right)^2}$. Dann $A_M = 2(a_1+a_2)\,h_s$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Seitenhöhe $h_s$.</span></p>
+      <p class="step-work">$$h_s = \sqrt{6^2 + \left(\frac{15-5}{2}\right)^2} = \sqrt{36 + 25} = \sqrt{61} \approx 7{,}81\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Grundfläche und Deckfläche.</span></p>
+      <p class="step-work">$A_G = 15^2 = 225\;\text{cm}^2 \qquad A_D = 5^2 = 25\;\text{cm}^2$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Mantelfläche (vier Trapeze).</span></p>
+      <p class="step-work">$$A_M = 2(15+5)\cdot\sqrt{61} = 40\sqrt{61} \approx 312{,}2\;\text{cm}^2$$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Gesamtoberfläche $A_O$.</span></p>
+      <p class="step-work">$$A_O = A_G + A_D + A_M = 225 + 25 + 40\sqrt{61} \approx 562{,}2\;\text{cm}^2$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Stereo-4 (rückwärts rechnen) -->
+<div class="task">
+  <h3>Aufgabe 8: Fehlende Grundkante bestimmen <span class="badge abii">AB II</span></h3>
+  <p>Von einem quadratischen Pyramidenstumpf sind bekannt: $a_2 = 4\;\text{cm}$, $h_s = 5\;\text{cm}$, $A_O = 256\;\text{cm}^2$. Bestimmen Sie die untere Grundkante $a_1$.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Setze alles in $A_O = a_1^2 + a_2^2 + 2(a_1+a_2)\,h_s$ ein und löse die entstehende quadratische Gleichung nach $a_1$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Formel aufstellen.</span></p>
+      <p class="step-work">$256 = a_1^2 + 16 + 2(a_1 + 4)\cdot 5 = a_1^2 + 16 + 10a_1 + 40$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Vereinfachen.</span></p>
+      <p class="step-work">$a_1^2 + 10a_1 + 56 = 256 \;\Rightarrow\; a_1^2 + 10a_1 - 200 = 0$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">pq-Formel anwenden.</span></p>
+      <p class="step-work">$$a_1 = -5 + \sqrt{25 + 200} = -5 + \sqrt{225} = -5 + 15 = 10$$</p>
+      <p class="note">Negative Lösung $a_1 = -5-15 = -20$ entfällt (Länge &gt; 0).</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Probe.</span></p>
+      <p class="step-work">$A_O = 100 + 16 + 2\cdot(10+4)\cdot 5 = 116 + 140 = 256\;\text{cm}^2\;\checkmark$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Stereo-5 (neu: Masse/Dichte) -->
+<div class="task">
+  <h3>Aufgabe 9: Pyramidenstumpf aus Silber – Masse und Umschmelzen <span class="badge abii">AB II</span></h3>
+  <p>Ein Silberstück hat die Form eines quadratischen Pyramidenstumpfes mit $a_1 = 9{,}5\;\text{cm}$, $a_2 = 7\;\text{cm}$ und $h = 3{,}5\;\text{cm}$. Dichte von Silber: $\rho = 10{,}5\;\mathrm{g/cm^3}$.</p>
+  <ol>
+    <li>Berechnen Sie das Volumen des Stumpfes.</li>
+    <li>Bestimmen Sie die Masse des Silberstücks.</li>
+    <li>Aus der Schmelze sollen (ohne Schmelzverlust) 6 gleich große Kugeln gegossen werden. Berechnen Sie den Radius einer Kugel.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Für (3): $V_{\text{Kugel}} = V_{\text{Stumpf}} / 6$, dann $r = \sqrt[3]{\frac{3\,V_{\text{Kugel}}}{4\pi}}$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Volumen (Stumpfformel).</span></p>
+      <p class="step-work">$A_G = 9{,}5^2 = 90{,}25\;\text{cm}^2$, $\;A_D = 49\;\text{cm}^2$, $\;\sqrt{A_G\cdot A_D} = \sqrt{90{,}25\cdot 49} = \sqrt{4422{,}25} = 66{,}5\;\text{cm}^2$</p>
+      <p class="step-work">$$V = \frac{3{,}5}{3}(90{,}25 + 49 + 66{,}5) = \frac{3{,}5}{3}\cdot 205{,}75 \approx 240{,}04\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Masse.</span></p>
+      <p class="step-work">$$m = \rho\cdot V = 10{,}5 \cdot 240{,}04 \approx 2520\;\text{g} = 2{,}52\;\text{kg}$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Kugelradius.</span></p>
+      <p class="step-work">$V_K = 240{,}04 / 6 \approx 40{,}01\;\text{cm}^3$</p>
+      <p class="step-work">$$r = \sqrt[3]{\frac{3\cdot 40{,}01}{4\pi}} = \sqrt[3]{\frac{120{,}03}{12{,}566}} = \sqrt[3]{9{,}55} \approx 2{,}12\;\text{cm}$$</p>
+    </div>
+  </details>
+<div class="selbstcheck">
+  <h4>Selbstcheck Thema 2</h4>
+  <p>Eine quadratische Pyramide ($a_1 = 6\;\text{cm}$, $H = 8\;\text{cm}$) wird in halber Höhe geschnitten. Wie groß ist $a_2$? Welchen Anteil am Gesamtvolumen hat das Pyramidion?</p>
+  <details class="result">
+    <summary>✔ Lösung</summary>
+    <div class="result-body">$a_2 = 6\cdot\frac{4}{8} = 3\;\text{cm}$. Ähnlichkeitsfaktor $k = \frac{1}{2}$, also $V_{\text{Pyr}}/V_{\text{ges}} = k^3 = \frac{1}{8} = 12{,}5\%$.</div>
+  </details>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- THEMA 3: Trigonometrie                                       -->
+<!-- ============================================================ -->
+<section class="topic" id="trig">
+<h2>3 · Sinus- und Kosinussatz</h2>
+<p class="lead">Für allgemeine (nicht rechtwinklige) Dreiecke verwendest du Sinus- und Kosinussatz. Im Zusammenhang mit Pyramiden tauchen diese bei Seiten­kanten- und Winkelberechnungen auf.</p>
+
+<div class="lernziele">
+  <h4>Ich kann …</h4>
+  <ul>
+    <li>den Kosinussatz anwenden, um aus drei Seiten einen Winkel zu berechnen (SSS).</li>
+    <li>den Sinussatz nutzen, um einen weiteren Winkel zu bestimmen.</li>
+    <li>Seitenkante und Spitzenwinkel einer Pyramide berechnen.</li>
+    <li>den Neigungswinkel einer Seitenfläche gegen die Grundfläche bestimmen.</li>
+    <li>die Winkelsumme als Probe einsetzen.</li>
+  </ul>
+</div>
+
+<div class="cheatsheet">
+  <h3>📐 Formel-Spickzettel</h3>
+  <h4>Kosinussatz</h4>
+  <div class="rule">
+    <span class="label">Seite gesucht (SWS)</span>
+    $$c^2 = a^2 + b^2 - 2ab\cos(\gamma)$$
+    Merke: Die gesuchte Seite steht dem bekannten Winkel gegenüber.
+  </div>
+  <div class="rule">
+    <span class="label">Winkel gesucht (SSS)</span>
+    $$\cos(\gamma) = \frac{a^2 + b^2 - c^2}{2ab}$$
+    Umformen: Seite $c$ steht dem Winkel $\gamma$ gegenüber.
+  </div>
+  <h4>Sinussatz</h4>
+  <div class="rule">
+    $$\frac{a}{\sin(\alpha)} = \frac{b}{\sin(\beta)} = \frac{c}{\sin(\gamma)}$$
+    Wende an, wenn: ein Winkel und die gegenüberliegende Seite bekannt sind (WWS oder WSW-artige Situationen).
+  </div>
+  <h4>Winkelsumme</h4>
+  <div class="rule">
+    $\alpha + \beta + \gamma = 180°$ – immer zur Probe nutzen!
+  </div>
+  <h4>Neigungswinkel (Apothema)</h4>
+  <div class="rule">
+    Der Neigungswinkel $\alpha$ einer Seitenfläche zur Grundfläche liegt im rechtwinkligen Dreieck aus Seitenhöhe $h_s$ und halber Grundkante $a/2$:
+    $$\tan(\alpha) = \frac{h_s}{a/2} \qquad \Rightarrow \qquad \alpha = \arctan\!\left(\frac{h_s}{a/2}\right)$$
+  </div>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Winkel aus drei Seiten berechnen (SSS → Kosinussatz)</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">Passende Form des Kosinussatzes aufschreiben.</span></p>
+  <p class="step-work">Gesucht ist Winkel $\gamma$ gegenüber Seite $c$: $\cos(\gamma) = \frac{a^2+b^2-c^2}{2ab}$</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">Zahlenwerte einsetzen und Kosinus berechnen.</span></p>
+  <p class="step-work">Kürzen soweit möglich; Ergebnis ist ein Bruch oder Dezimalzahl zwischen $-1$ und $1$.</p>
+  <p class="step-row"><span class="step-label">3</span><span class="step-title">Winkel mit $\arccos$ bestimmen.</span></p>
+  <p class="step-work">$\gamma = \arccos(\ldots)$ – WTR im Gradmodus!</p>
+  <p class="note warn">Wenn $\cos(\gamma) < 0$, ist der Winkel stumpf (größer als 90°). Das ist mathematisch korrekt und kein Fehler.</p>
+  <p class="step-row"><span class="step-label">4</span><span class="step-title">Probe: Winkelsumme.</span></p>
+  <p class="step-work">Alle drei Winkel summieren sich zu 180°.</p>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Weiteren Winkel mit Sinussatz bestimmen</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">Bekannte Größen identifizieren.</span></p>
+  <p class="step-work">Bekannt: Winkel $\gamma$, gegenüberliegende Seite $c$, weitere Seite $a$ → gesucht $\alpha$.</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">Sinussatz aufstellen und umformen.</span></p>
+  <p class="step-work">$$\sin(\alpha) = \frac{a \cdot \sin(\gamma)}{c}$$</p>
+  <p class="step-row"><span class="step-label">3</span><span class="step-title">Winkel mit $\arcsin$ bestimmen.</span></p>
+  <p class="step-work">$\alpha = \arcsin(\ldots)$ – im gleichschenkligen Dreieck gilt $\alpha = \beta$.</p>
+  <p class="step-row"><span class="step-label">4</span><span class="step-title">Winkelsumme als Probe.</span></p>
+  <p class="step-work">$\alpha + \beta + \gamma \overset{!}{=} 180°$</p>
+</div>
+
+<!-- Aufgabe Trig-0 (AB I Einstieg) -->
+<div class="task">
+  <h3>Aufgabe 10: Kosinussatz – Seite berechnen (SWS) <span class="badge abi">AB I</span></h3>
+  <p>In einem Dreieck gilt: $a = 5\;\text{cm}$, $b = 8\;\text{cm}$, $\gamma = 60°$. Berechnen Sie die Seite $c$.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Setze direkt in den Kosinussatz ein: $c^2 = a^2 + b^2 - 2ab\cos(\gamma)$. Es ist $\cos(60°) = 0{,}5$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Kosinussatz einsetzen.</span></p>
+      <p class="step-work">$$c^2 = 25 + 64 - 2\cdot 5\cdot 8\cdot 0{,}5 = 89 - 40 = 49$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Wurzel ziehen.</span></p>
+      <p class="step-work">$$c = \sqrt{49} = 7\;\text{cm}$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Trig-1 -->
+<div class="task">
+  <h3>Aufgabe 11: Kosinussatz – Winkel berechnen <span class="badge abii">AB II</span></h3>
+  <p>Ein Dreieck hat die Seiten $a = 7\;\text{cm}$, $b = 9\;\text{cm}$, $c = 11\;\text{cm}$. Berechnen Sie den Winkel $\gamma$ (gegenüber der längsten Seite).</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Stelle den Kosinussatz nach $\cos(\gamma)$ um. Die größte Seite steht dem größten Winkel gegenüber – das Ergebnis sollte der größte der drei Winkel sein.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Kosinussatz für $\gamma$.</span></p>
+      <p class="step-work">$$\cos(\gamma) = \frac{7^2 + 9^2 - 11^2}{2\cdot 7\cdot 9} = \frac{49+81-121}{126} = \frac{9}{126} = \frac{1}{14}$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Winkel berechnen.</span></p>
+      <p class="step-work">$$\gamma = \arccos\!\left(\tfrac{1}{14}\right) \approx 85{,}9°$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Trig-2 -->
+<div class="task">
+  <h3>Aufgabe 12: Seitenkante und Winkel an der Pyramidenspitze <span class="badge abii">AB II</span></h3>
+  <p>Eine quadratische Pyramide (Pyramidion) hat die Grundkante $a_2 = 8\;\text{cm}$ und die Höhe $h_2 = 6\;\text{cm}$.</p>
+  <ol>
+    <li>Berechnen Sie die Länge einer Seitenkante $s_K$ (von der Spitze zu einer Ecke der Grundfläche).</li>
+    <li>Berechnen Sie den Winkel $\angle S$ an der Spitze (zwischen zwei benachbarten Seitenkanten) mit dem Kosinussatz.</li>
+    <li>Berechnen Sie die Basiswinkel $\beta$ des gleichschenkligen Dreiecks mit dem Sinussatz. Überprüfen Sie mit der Winkelsumme.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">
+      Für $s_K$: Das rechtwinklige Dreieck aus Höhe $h_2$ und halber Raumdiagonale der Grundfläche $\frac{a_2\sqrt{2}}{2}$ liefert $s_K = \sqrt{h_2^2 + (a_2\sqrt{2}/2)^2}$.<br>
+      Für $\angle S$: Im Dreieck Spitze–Ecke–Ecke sind alle drei Seiten bekannt → Kosinussatz SSS.
+    </div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Seitenkante $s_K$.</span></p>
+      <p class="step-work">Halbe Diagonale: $\frac{8\sqrt{2}}{2} = 4\sqrt{2} \approx 5{,}66\;\text{cm}$</p>
+      <p class="step-work">$$s_K = \sqrt{6^2 + (4\sqrt{2})^2} = \sqrt{36+32} = \sqrt{68} = 2\sqrt{17} \approx 8{,}25\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Winkel $\angle S$ (Kosinussatz SSS).</span></p>
+      <p class="step-work">Im gleichschenkligen Dreieck: beide Schenkel $= s_K = 2\sqrt{17}$, Grundkante $a_2 = 8$.</p>
+      <p class="step-work">$$\cos(\angle S) = \frac{68 + 68 - 64}{2\cdot 68} = \frac{72}{136} = \frac{9}{17}$$</p>
+      <p class="step-work">$$\angle S = \arccos\!\left(\tfrac{9}{17}\right) \approx 58{,}03°$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Basiswinkel $\beta$ (Sinussatz).</span></p>
+      <p class="step-work">$$\sin(\beta) = \frac{s_K \cdot \sin(\angle S)}{a_2} = \frac{2\sqrt{17}\cdot\sin(58{,}03°)}{8} \approx \frac{8{,}25\cdot 0{,}848}{8} \approx 0{,}875$$</p>
+      <p class="step-work">$$\beta = \arcsin(0{,}875) \approx 60{,}99°$$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Winkelsumme.</span></p>
+      <p class="step-work">$2 \cdot 60{,}99° + 58{,}03° \approx 180{,}01° \approx 180°\;\checkmark$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Trig-3 -->
+<div class="task">
+  <h3>Aufgabe 13: Neigungswinkel einer Seitenfläche <span class="badge abii">AB II</span></h3>
+  <p>Eine quadratische Pyramide mit $a = 12\;\text{cm}$ und $h = 8\;\text{cm}$. Berechnen Sie den Neigungswinkel $\alpha$ einer Seitenfläche gegen die Grundfläche.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Der Neigungswinkel liegt im rechtwinkligen Dreieck, das aus der Pyramidenhöhe $h$, der halben Grundkante $a/2$ und der Seitenhöhe $h_s$ gebildet wird: $\tan(\alpha) = h / (a/2)$.</div>
+  </details>
+  <details class="result">
+    <summary>✔ Ergebnis</summary>
+    <div class="result-body">$h_s = \sqrt{8^2+6^2}=\sqrt{100}=10\;\text{cm}$, $\quad \tan(\alpha) = \frac{8}{6} = \frac{4}{3}$, $\quad \alpha = \arctan\!\left(\frac{4}{3}\right) \approx 53{,}13°$</div>
+  </details>
+<div class="selbstcheck">
+  <h4>Selbstcheck Thema 3</h4>
+  <p>Ein gleichschenkliges Dreieck hat die Schenkel $b = c = 10\;\text{cm}$ und die Basis $a = 12\;\text{cm}$. Berechne den Winkel $\alpha$ an der Spitze (gegenüber $a$) mit dem Kosinussatz.</p>
+  <details class="result">
+    <summary>✔ Lösung</summary>
+    <div class="result-body">$\cos(\alpha) = \frac{100+100-144}{200} = \frac{56}{200} = 0{,}28$ → $\alpha = \arccos(0{,}28) \approx 73{,}7°$</div>
+  </details>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- THEMA 4: Weitere Körperstümpfe & Halbkugel                  -->
+<!-- ============================================================ -->
+<section class="topic" id="weitere">
+<h2>4 · Weitere Körperstümpfe und die Halbkugel</h2>
+<p class="lead">Neben dem Pyramidenstumpf gibt es den Kegelstumpf und die Halbkugel als weitere Standardkörper. Alle tauchen häufig in zusammengesetzten Körpern auf.</p>
+
+<div class="lernziele">
+  <h4>Ich kann …</h4>
+  <ul>
+    <li>Volumen, Mantellinie und Oberfläche eines Kegelstumpfes berechnen.</li>
+    <li>die Stumpfformel auf Kegel und Pyramide gleichermaßen anwenden.</li>
+    <li>Volumen und Oberfläche einer Halbkugel berechnen.</li>
+    <li>die Formeln für Zylinder und Kegel sicher abrufen.</li>
+  </ul>
+</div>
+
+<div class="cheatsheet">
+  <h3>📐 Formel-Spickzettel</h3>
+  <h4>Bezeichnungen (Kegelstumpf)</h4>
+  <div class="rule">
+    $r_1$ = unterer Radius (groß); $r_2$ = oberer Radius (klein); $h$ = Stumpfhöhe; $s$ = Mantellinie<br>
+    $A_G = \pi r_1^2$; $A_D = \pi r_2^2$; $A_M$ = Mantelfläche; $A_O$ = Gesamtoberfläche
+  </div>
+  <h4>Kegel (Radius $r$, Höhe $h$)</h4>
+  <div class="rule">
+    <span class="label">Volumen / Mantellinie</span>
+    $$V = \frac{1}{3}\cdot \pi r^2 \cdot h \qquad s = \sqrt{r^2 + h^2}$$
+  </div>
+  <div class="rule">
+    <span class="label">Mantelfläche / Gesamtoberfläche</span>
+    $$A_M = \pi r s \qquad A_O = A_G + A_M = \pi r^2 + \pi r s$$
+  </div>
+  <h4>Kegelstumpf ($r_1, r_2, h$)</h4>
+  <div class="rule">
+    <span class="label">Strahlensatz (Gesamthöhe $H$, Schnittposition $h$ von unten)</span>
+    $$\frac{r_2}{r_1} = \frac{H-h}{H} \qquad\Rightarrow\qquad r_2 = r_1\cdot\frac{H-h}{H}$$
+  </div>
+  <div class="rule">
+    <span class="label">Volumen (Stumpfformel)</span>
+    $$V = \frac{\pi\,h}{3}\left(r_1^2 + r_2^2 + r_1 r_2\right)$$
+  </div>
+  <div class="rule">
+    <span class="label">Mantellinie / Mantelfläche</span>
+    $$s = \sqrt{h^2 + (r_1-r_2)^2} \qquad A_M = \pi(r_1 + r_2)\cdot s$$
+  </div>
+  <div class="rule">
+    <span class="label">Gesamtoberfläche</span>
+    $$A_O = A_G + A_D + A_M = \pi r_1^2 + \pi r_2^2 + \pi(r_1+r_2)\,s$$
+  </div>
+  <h4>Zylinder (Radius $r$, Höhe $h$)</h4>
+  <div class="rule">
+    $V = \pi r^2 h \qquad A_M = 2\pi r h \qquad A_O = 2\pi r h + 2\pi r^2$
+  </div>
+  <h4>Kugel / Halbkugel (Radius $r$)</h4>
+  <div class="rule">
+    <span class="label">Kugel</span>
+    $V_K = \dfrac{4}{3}\pi r^3 \qquad A_{O,K} = 4\pi r^2$
+  </div>
+  <div class="rule">
+    <span class="label">Halbkugel</span>
+    $V_{HK} = \dfrac{2}{3}\pi r^3 \qquad A_{M,HK} = 2\pi r^2$ (nur gewölbt) $\qquad A_{O,HK} = 3\pi r^2$ (mit Grundkreis)
+  </div>
+  <p class="note warn" style="margin-top:0.5rem">Achtung: Bei zusammengesetzten Körpern zählen Verbindungsflächen (Trennflächen) <strong>nicht</strong> zur Gesamtoberfläche!</p>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Kegelstumpf berechnen</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">Gesamtkegel rekonstruieren (falls nötig).</span></p>
+  <p class="step-work">Strahlensatz: $r_2/r_1 = (H-h)/H$ – umstellen nach $H$ falls nicht gegeben.</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">Volumen: Differenz oder Stumpfformel.</span></p>
+  <p class="step-work">$V = V_{\text{ges}} - V_{\text{Kegelion}}$ oder $V = \frac{\pi h}{3}(r_1^2 + r_2^2 + r_1 r_2)$</p>
+  <p class="step-row"><span class="step-label">3</span><span class="step-title">Mantellinie $s$.</span></p>
+  <p class="step-work">$s = \sqrt{h^2 + (r_1-r_2)^2}$</p>
+  <p class="step-row"><span class="step-label">4</span><span class="step-title">Oberfläche $A_O$.</span></p>
+  <p class="step-work">$A_O = \pi r_1^2 + \pi r_2^2 + \pi(r_1+r_2)\,s$</p>
+  <p class="note warn">$r_1 > r_2$ immer! $h$ ist die Stumpfhöhe, <strong>nicht</strong> die Gesamthöhe $H$ des Kegels!</p>
+</div>
+
+<!-- Aufgabe Kegel-1 -->
+<div class="task">
+  <h3>Aufgabe 14: Kegelstumpf – Volumen und Oberfläche <span class="badge abii">AB II</span></h3>
+  <p>Ein Kegel mit Grundradius $r_1 = 9\;\text{cm}$ und Gesamthöhe $H = 12\;\text{cm}$ wird in der Höhe $h = 8\;\text{cm}$ (von unten) parallel zur Grundfläche geschnitten.</p>
+  <ol>
+    <li>Bestimmen Sie $r_2$ per Strahlensatz.</li>
+    <li>Berechnen Sie $V_{\text{Stumpf}}$ (zwei Methoden).</li>
+    <li>Berechnen Sie $s$ und $A_O$.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Das Kegelion hat die Höhe $H - h = 4\;\text{cm}$. Strahlensatz: $r_2 = r_1 \cdot \frac{H-h}{H}$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Strahlensatz.</span></p>
+      <p class="step-work">$$r_2 = 9 \cdot \frac{4}{12} = 3\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Volumen (Differenz).</span></p>
+      <p class="step-work">$V_{\text{ges}} = \frac{1}{3}\pi\cdot 81\cdot 12 = 324\pi\;\text{cm}^3 \qquad V_{\text{Kegelion}} = \frac{1}{3}\pi\cdot 9\cdot 4 = 12\pi\;\text{cm}^3$
+        $$V_{\text{Stumpf}} = 312\pi \approx 980{,}2\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Stumpfformel (Probe).</span></p>
+      <p class="step-work">$$V = \frac{\pi\cdot 8}{3}(81 + 9 + 27) = \frac{8\pi}{3}\cdot 117 = 312\pi\;\checkmark$$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Mantellinie $s$ und $A_O$.</span></p>
+      <p class="step-work">$s = \sqrt{8^2 + (9-3)^2} = \sqrt{100} = 10\;\text{cm}$</p>
+      <p class="step-work">$A_G = 81\pi,\; A_D = 9\pi,\; A_M = \pi(9+3)\cdot 10 = 120\pi$</p>
+      <p class="step-work">$$A_O = 81\pi + 9\pi + 120\pi = 210\pi \approx 659{,}7\;\text{cm}^2$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Kegel-2 (neu: Kegelstumpf rückwärts aus der LK-Aufgabe) -->
+<div class="task">
+  <h3>Aufgabe 15: Kegelstumpf – Radien aus Grundfläche bestimmen <span class="badge abii">AB II</span></h3>
+  <p>Ein gerader Kreiskegel mit dem Grundradius $r_1 = 8\;\text{cm}$ und der Höhe $H = 20\;\text{cm}$ wird $5\;\text{cm}$ unterhalb der Spitze geschnitten.</p>
+  <ol>
+    <li>Berechnen Sie den Radius $r_2$ des Kegelstumpf-Deckels.</li>
+    <li>Berechnen Sie die Mantellinie $s$ und die Mantelfläche $A_M$ des Stumpfes.</li>
+    <li>Berechnen Sie das Volumen des Kegelstumpfes.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Welche Höhe hat das Kegelion? Welche Höhe hat der Stumpf? Nutze den Strahlensatz, um $r_2$ zu bestimmen.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">$r_2$ per Strahlensatz.</span></p>
+      <p class="step-work">$$r_2 = 8 \cdot \frac{5}{20} = 2\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Mantellinie $s$ (Stumpfhöhe $h = 15\;\text{cm}$).</span></p>
+      <p class="step-work">$$s = \sqrt{15^2 + (8 - 2)^2} = \sqrt{225 + 36} = \sqrt{261} \approx 16{,}16\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Mantelfläche $A_M$.</span></p>
+      <p class="step-work">$$A_M = \pi(8+2)\cdot\sqrt{261} = 10\pi\sqrt{261} \approx 507{,}7\;\text{cm}^2$$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Volumen (Stumpfformel).</span></p>
+      <p class="step-work">$$V = \frac{\pi\cdot 15}{3}(64 + 4 + 16) = 5\pi\cdot 84 = 420\pi \approx 1319{,}5\;\text{cm}^3$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Halbkugel-1 -->
+<div class="task">
+  <h3>Aufgabe 16: Halbkugel <span class="badge abi">AB I</span></h3>
+  <p>Eine Halbkugel hat den Radius $r = 5\;\text{cm}$.</p>
+  <ol>
+    <li>Berechnen Sie das Volumen.</li>
+    <li>Berechnen Sie $A_O$ (gewölbte Fläche + Grundkreis).</li>
+  </ol>
+  <details class="result">
+    <summary>✔ Ergebnisse</summary>
+    <div class="result-body">
+      $V = \frac{2}{3}\pi\cdot 125 = \frac{250\pi}{3} \approx 261{,}8\;\text{cm}^3$<br>
+      $A_M = 2\pi\cdot 25 = 50\pi\;\text{cm}^2,\quad A_G = 25\pi\;\text{cm}^2$<br>
+      $A_O = 75\pi \approx 235{,}6\;\text{cm}^2$
+    </div>
+  </details>
+<div class="selbstcheck">
+  <h4>Selbstcheck Thema 4</h4>
+  <p>Ein Kegel ($r = 6\;\text{cm}$, $H = 10\;\text{cm}$) wird in Höhe $h = 4\;\text{cm}$ (von unten) geschnitten. Wie groß ist $r_2$? Wie groß ist die Mantellinie $s$ des Stumpfes?</p>
+  <details class="result">
+    <summary>✔ Lösung</summary>
+    <div class="result-body">$r_2 = 6\cdot\frac{10-4}{10} = 3{,}6\;\text{cm}$. $\;s = \sqrt{4^2+(6-3{,}6)^2} = \sqrt{16+5{,}76} = \sqrt{21{,}76} \approx 4{,}66\;\text{cm}$.</div>
+  </details>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- THEMA 5: Zusammengesetzte Körper                            -->
+<!-- ============================================================ -->
+<section class="topic" id="zusammen">
+<h2>5 · Zusammengesetzte Körper</h2>
+<p class="lead">Viele reale Objekte bestehen aus mehreren Grundkörpern. Volumen werden addiert, Oberflächen aber nur dann, wenn die Fläche nach außen zeigt – Verbindungsflächen fallen weg.</p>
+
+<div class="lernziele">
+  <h4>Ich kann …</h4>
+  <ul>
+    <li>einen zusammengesetzten Körper in Grundkörper zerlegen.</li>
+    <li>das Gesamtvolumen durch Addition der Teilvolumina berechnen.</li>
+    <li>bei der Oberfläche die Verbindungsflächen korrekt abziehen.</li>
+    <li>eine Sachaufgabe (z.B. Farbmenge) aus der Oberfläche ableiten.</li>
+  </ul>
+</div>
+
+<div class="procedure">
+  <h3>⚙ Ablauf: Zusammengesetzten Körper berechnen</h3>
+  <p class="step-row"><span class="step-label">1</span><span class="step-title">Körper zerlegen und benennen.</span></p>
+  <p class="step-work">Welche Grundkörper stecken im Objekt? (Zylinder, Halbkugel, Kegel, Pyramide, …)</p>
+  <p class="step-row"><span class="step-label">2</span><span class="step-title">Maße jedes Teilkörpers bestimmen.</span></p>
+  <p class="step-work">Oft teilen sich zwei Körper einen Radius oder eine Höhe – sorgfältig lesen!</p>
+  <p class="step-row"><span class="step-label">3</span><span class="step-title">Volumina addieren.</span></p>
+  <p class="step-work">$V_{\text{gesamt}} = V_1 + V_2 + \ldots$</p>
+  <p class="step-row"><span class="step-label">4</span><span class="step-title">Oberfläche zusammensetzen.</span></p>
+  <p class="step-work">Nur die Außenflächen zählen. Verbindungsflächen (wo zwei Körper aneinanderliegen) werden abgezogen – je einmal pro Teilkörper, falls beide eine solche Fläche haben.</p>
+  <p class="note warn">Häufigster Fehler: Die Verbindungsfläche (z.B. der Grundkreis der Halbkugel, der auf dem Zylinder sitzt) wird vergessen abzuziehen und doppelt gezählt.</p>
+</div>
+
+<!-- Aufgabe Reagenzglas -->
+<div class="task">
+  <h3>Aufgabe 17: Das Reagenzglas <span class="badge abii">AB II</span><span class="badge abiii">AB III</span></h3>
+  <p>Ein Reagenzglas besteht aus einem <strong>Zylinder</strong> (Höhe $h_Z = 10\;\text{cm}$, Radius $r = 1{,}5\;\text{cm}$) und einer aufgesetzten <strong>Halbkugel</strong> (gleicher Radius $r = 1{,}5\;\text{cm}$) am unteren Ende.</p>
+  <ol>
+    <li>Berechnen Sie das Gesamtvolumen des Reagenzglases.</li>
+    <li>Berechnen Sie die Gesamtoberfläche des Reagenzglases (außen, ohne Öffnung oben).</li>
+    <li>In das Reagenzglas werden $40\;\text{cm}^3$ Wasser eingefüllt. Berechnen Sie die Füllhöhe (gemessen vom tiefsten Punkt der Halbkugel).</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">
+      Volumen: $V = V_{\text{Zylinder}} + V_{\text{Halbkugel}}$<br>
+      Oberfläche: Der Zylinder hat nur eine Grundfläche (oben offen), und die Verbindungsfläche zur Halbkugel fällt weg. Also: $O = M_{\text{Zylinder}} + O_{\text{Halbkugel, gewölbt}}$ (ohne Grundkreis, da der am Zylinder liegt).<br>
+      Füllhöhe: Prüfe zuerst, ob $40\;\text{cm}^3$ in die Halbkugel passen ($V_{HK} \approx 7{,}07\;\text{cm}^3$). Da $40 > V_{HK}$, füllt das Wasser die Halbkugel komplett und reicht in den Zylinder. Restvolumen im Zylinder berechnen, daraus die Zylinder-Füllhöhe, dann $r + h_{\text{Zyl}}$ als Gesamthöhe.
+    </div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Volumen Zylinder.</span></p>
+      <p class="step-work">$$V_Z = \pi\cdot(1{,}5)^2\cdot 10 = 22{,}5\pi\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Volumen Halbkugel.</span></p>
+      <p class="step-work">$$V_{HK} = \frac{2}{3}\pi\cdot(1{,}5)^3 = \frac{2}{3}\pi\cdot 3{,}375 = 2{,}25\pi\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Gesamtvolumen.</span></p>
+      <p class="step-work">$$V = 22{,}5\pi + 2{,}25\pi = 24{,}75\pi \approx 77{,}75\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Oberfläche.</span></p>
+      <p class="step-work">
+        Zylinder-Mantel: $A_{M,Z} = 2\pi\cdot 1{,}5\cdot 10 = 30\pi\;\text{cm}^2$<br>
+        Gewölbte Halbkugel: $A_{M,HK} = 2\pi\cdot(1{,}5)^2 = 4{,}5\pi\;\text{cm}^2$<br>
+        (Verbindungsfläche $A_G = \pi r^2 = 2{,}25\pi$ liegt innen → zählt nicht)
+        $$A_O = 30\pi + 4{,}5\pi = 34{,}5\pi \approx 108{,}4\;\text{cm}^2$$
+      </p>
+      <p class="note warn">Das obere Ende des Zylinders ist offen (Öffnung des Reagenzglases) → keine Deckelfläche addieren.</p>
+      <p class="step-row"><span class="step-label">5</span><span class="step-title">Füllhöhe: Passt alles in die Halbkugel?</span></p>
+      <p class="step-work">$$V_{HK} = 2{,}25\pi \approx 7{,}07\;\text{cm}^3 \quad\Rightarrow\quad 40 > 7{,}07$$
+        Das Wasser füllt die Halbkugel komplett und reicht in den Zylinder.</p>
+      <p class="step-row"><span class="step-label">6</span><span class="step-title">Restvolumen im Zylinder.</span></p>
+      <p class="step-work">$$V_{\text{Rest}} = 40 - 2{,}25\pi = 40 - 7{,}069\ldots \approx 32{,}93\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">7</span><span class="step-title">Füllhöhe im Zylinderteil.</span></p>
+      <p class="step-work">$$V_{\text{Rest}} = \pi r^2 \cdot h_{\text{Zyl}} \quad\Rightarrow\quad h_{\text{Zyl}} = \frac{40 - 2{,}25\pi}{2{,}25\pi} = \frac{40}{2{,}25\pi} - 1 \approx \frac{32{,}93}{7{,}069} \approx 4{,}66\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">8</span><span class="step-title">Gesamte Füllhöhe (ab tiefstem Punkt).</span></p>
+      <p class="step-work">$$h_{\text{Füll}} = r + h_{\text{Zyl}} = 1{,}5 + 4{,}66 \approx 6{,}16\;\text{cm}$$</p>
+      <p class="note">Die Halbkugel trägt genau $r = 1{,}5\;\text{cm}$ zur Füllhöhe bei (vom tiefsten Punkt bis zur Zylinderunterkante).</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Turm -->
+<div class="task">
+  <h3>Aufgabe 18: Turm mit Kegeldach <span class="badge abii">AB II</span></h3>
+  <p>Ein Turm besteht aus einem <strong>Zylinder</strong> (Radius $r = 4\;\text{cm}$, Höhe $h_Z = 15\;\text{cm}$) und einem aufgesetzten <strong>Kegel</strong> (gleicher Radius, Höhe $h_K = 6\;\text{cm}$).</p>
+  <ol>
+    <li>Berechnen Sie das Gesamtvolumen.</li>
+    <li>Berechnen Sie die Gesamtoberfläche (ohne die untere Grundfläche des Zylinders).</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Die Verbindungsfläche (Grundkreis des Kegels = Deckelfläche des Zylinders) zählt nicht zur Außenoberfläche. Von der Oberfläche gehören dazu: Zylinder-Mantel + Kegel-Mantelfläche.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Gesamtvolumen.</span></p>
+      <p class="step-work">$V_Z = \pi\cdot 16\cdot 15 = 240\pi$<br>
+        $V_K = \frac{1}{3}\pi\cdot 16\cdot 6 = 32\pi$<br>
+        $$V = 272\pi \approx 854{,}5\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Mantellinie des Kegels.</span></p>
+      <p class="step-work">$s = \sqrt{6^2+4^2} = \sqrt{52} = 2\sqrt{13} \approx 7{,}21\;\text{cm}$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Gesamtoberfläche $A_O$.</span></p>
+      <p class="step-work">$A_{M,Z} = 2\pi\cdot 4\cdot 15 = 120\pi$<br>
+        $A_{M,K} = \pi\cdot 4\cdot 2\sqrt{13} = 8\pi\sqrt{13}$<br>
+        $$A_O = 120\pi + 8\pi\sqrt{13} \approx 376{,}9 + 90{,}7 \approx 467{,}6\;\text{cm}^2$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Zylinder+Kegelstumpf -->
+<div class="task">
+  <h3>Aufgabe 19: Trinkbecher (Kegelstumpf) <span class="badge abii">AB II</span></h3>
+  <p>Ein Trinkbecher hat die Form eines <strong>Kegelstumpfes</strong> (unten $r_u = 3\;\text{cm}$, oben $r_o = 4\;\text{cm}$, Höhe $h = 10\;\text{cm}$). Oben ist kein Deckel. Unten ist eine Grundfläche (Standfläche).</p>
+  <ol>
+    <li>Berechnen Sie das Fassungsvermögen (Volumen).</li>
+    <li>Berechnen Sie, wie viel Kunststoff-Material gebraucht wird (Mantelfläche + Standfläche, ohne Öffnung oben).</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Hier ist der Kegelstumpf nicht durch Abschneiden einer Pyramide entstanden, sondern direkt gegeben. Nutze die Stumpfformel direkt mit $r_u = 3$ und $r_o = 4$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Volumen (Stumpfformel).</span></p>
+      <p class="step-work">$$V = \frac{\pi\cdot 10}{3}(9 + 16 + 12) = \frac{10\pi}{3}\cdot 37 = \frac{370\pi}{3} \approx 387{,}5\;\text{cm}^3$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Mantellinie $s$.</span></p>
+      <p class="step-work">$$s = \sqrt{10^2 + (4-3)^2} = \sqrt{101} \approx 10{,}05\;\text{cm}$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Material.</span></p>
+      <p class="step-work">Standfläche: $\pi\cdot 9 = 9\pi$<br>
+        Mantelfläche: $\pi(3+4)\cdot\sqrt{101} = 7\pi\sqrt{101}$<br>
+        $$O_{\text{Material}} = 9\pi + 7\pi\sqrt{101} \approx 28{,}3 + 220{,}8 \approx 249{,}1\;\text{cm}^2$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Reflexion zusammengesetzte Körper -->
+<div class="task">
+  <h3>Aufgabe 20: Silo – Zylinder mit Kegelstumpfdach <span class="badge abiii">AB III</span></h3>
+  <p>Ein Getreidesilo besteht aus einem <strong>Zylinder</strong> ($r = 3\;\text{m}$, $h_Z = 8\;\text{m}$) und einem aufgesetzten <strong>Kegelstumpf-Dach</strong> (unterer Radius $r_1 = 3\;\text{m}$, oberer Radius $r_2 = 0{,}5\;\text{m}$, Dachhöhe $h_D = 2\;\text{m}$).</p>
+  <ol>
+    <li>Berechnen Sie das Gesamtvolumen des Silos.</li>
+    <li>Berechnen Sie die außen sichtbare Oberfläche (ohne Boden).</li>
+    <li>Der Silo soll mit Farbe gestrichen werden. Ein Liter Farbe reicht für $8\;\text{m}^2$. Wie viele volle Liter werden benötigt?</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Zur Außenoberfläche gehören: Zylinder-Mantel + Kegelstumpf-Mantel + obere Kreisfläche des Daches ($A_{D} = \pi r_2^2$). Die Verbindungsfläche ($A_G$ zwischen Zylinder und Dach) zählt nicht.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Gesamtvolumen.</span></p>
+      <p class="step-work">$V_Z = \pi\cdot 9\cdot 8 = 72\pi\;\text{m}^3$ ($r=3$, $h=8$)<br>
+        $V_D = \frac{\pi\cdot 2}{3}(r_1^2 + r_2^2 + r_1 r_2) = \frac{\pi\cdot 2}{3}(9 + 0{,}25 + 1{,}5) = \frac{2\pi}{3}\cdot 10{,}75 \approx 22{,}5\;\text{m}^3$<br>
+        $$V_{\text{ges}} = 72\pi + \frac{21{,}5\pi}{3} \approx 226{,}2 + 22{,}5 = 248{,}7\;\text{m}^3$$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Oberfläche.</span></p>
+      <p class="step-work">Mantellinie Dach: $s = \sqrt{2^2+(3-0{,}5)^2}=\sqrt{4+6{,}25}=\sqrt{10{,}25}\approx 3{,}20\;\text{m}$<br>
+        $A_{M,Z} = 2\pi\cdot 3\cdot 8 = 48\pi \approx 150{,}8\;\text{m}^2$<br>
+        $A_{M,D} = \pi(3+0{,}5)\cdot\sqrt{10{,}25} \approx 3{,}5\pi\cdot 3{,}20 \approx 35{,}2\;\text{m}^2$<br>
+        $A_{D,\text{Spitze}} = \pi\cdot 0{,}25 \approx 0{,}79\;\text{m}^2$<br>
+        $$A_O \approx 150{,}8 + 35{,}2 + 0{,}8 \approx 186{,}8\;\text{m}^2$$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Farbmenge.</span></p>
+      <p class="step-work">$n = \left\lceil\frac{186{,}8}{8}\right\rceil = \lceil 23{,}4 \rceil = 24\;\text{Liter}$</p>
+    </div>
+  </details>
+</div>
+
+<div class="selbstcheck">
+  <h4>Selbstcheck Thema 5</h4>
+  <p>Ein Zylinder ($r = 3\;\text{cm}$, $h = 5\;\text{cm}$) trägt oben eine Halbkugel (gleicher Radius). Wie groß ist $V_{\text{ges}}$? Welche Fläche zählt <em>nicht</em> zur Außenoberfläche?</p>
+  <details class="result">
+    <summary>✔ Lösung</summary>
+    <div class="result-body">$V = \pi\cdot 9\cdot 5 + \frac{2}{3}\pi\cdot 27 = 45\pi + 18\pi = 63\pi \approx 197{,}9\;\text{cm}^3$. Die Kreisfläche $\pi r^2 = 9\pi\;\text{cm}^2$ an der Verbindungsstelle zählt nicht.</div>
+  </details>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- THEMA 6: Gemischte Übungsaufgaben                           -->
+<!-- ============================================================ -->
+<section class="topic" id="mix">
+<h2>6 · Gemischte Übungsaufgaben</h2>
+<p class="lead">Hier werden alle drei Themenbereiche kombiniert – ähnlich wie es in der Klassenarbeit sein wird.</p>
+
+<!-- Aufgabe Mix-1 -->
+<div class="task">
+  <h3>Aufgabe 21: Koordinaten – kombiniert <span class="badge abii">AB II</span></h3>
+  <p>Gegeben sind die Punkte $A(0\mid 0\mid 0)$, $B(4\mid 0\mid 0)$, $C(4\mid 4\mid 0)$, $D(0\mid 4\mid 0)$ (Grundfläche eines Quaders) sowie $E(0\mid 0\mid 5)$, $F(4\mid 0\mid 5)$, $G(4\mid 4\mid 5)$, $H(0\mid 4\mid 5)$.</p>
+  <ol>
+    <li>Klassifizieren Sie die Punkte $A$, $F$, $D$, $G$ (Achse / Ebene / Oktant).</li>
+    <li>Spiegeln Sie $G(4\mid 4\mid 5)$ an der $xy$-Ebene. In welchem Oktanten liegt das Bild?</li>
+    <li>Welche der acht Ecken liegen in der $yz$-Ebene?</li>
+  </ol>
+  <details class="result">
+    <summary>✔ Ergebnisse</summary>
+    <div class="result-body">
+      (1) $A$: Ursprung (alle drei Koordinaten $= 0$); $F(4|0|5)$: eine Null ($y=0$) → $xz$-Ebene; $D(0|4|0)$: eine Null ($z=0$) → $xy$-Ebene; $G(4|4|5)$: keine Null → Oktant $(+|+|+)$<br>
+      (2) $G'(4|4|-5)$, Oktant $(+|+|-)$<br>
+      (3) $yz$-Ebene ($x=0$): $A$, $D$, $E$, $H$
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Mix-2 -->
+<div class="task">
+  <h3>Aufgabe 22: Pyramidenstumpf – vollständige Berechnung <span class="badge abii">AB II</span></h3>
+  <p>Eine quadratische Pyramide mit $a = 12\;\text{cm}$ und $h = 15\;\text{cm}$ wird in der Höhe $10\;\text{cm}$ von unten geschnitten.</p>
+  <ol>
+    <li>Bestimmen Sie $a_2$ per Strahlensatz.</li>
+    <li>Berechnen Sie $V_{\text{Pyramidion}}$, $V_{\text{Stumpf}}$.</li>
+    <li>Berechnen Sie die Schräghöhe $s$ und die Gesamtoberfläche des Stumpfes.</li>
+    <li>Welchen Volumenanteil hat das Pyramidion? Erklären Sie das Ergebnis mit dem Ähnlichkeitsfaktor.</li>
+  </ol>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Das Pyramidion hat Höhe $15-10=5\;\text{cm}$. Ähnlichkeitsfaktor: $k = a_2/a_1$. Das Volumen skaliert mit $k^3$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösungsschritte</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Strahlensatz.</span></p>
+      <p class="step-work">$a_2 = 12 \cdot \frac{5}{15} = 4\;\text{cm}$, $\quad k = \frac{1}{3}$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Volumina.</span></p>
+      <p class="step-work">$V_{\text{ges}} = \frac{1}{3}\cdot 144\cdot 15 = 720\;\text{cm}^3$<br>
+        $V_{\text{Pyr}} = k^3 \cdot V_{\text{ges}} = \frac{1}{27}\cdot 720 \approx 26{,}67\;\text{cm}^3$<br>
+        $V_{\text{Stumpf}} = 720 - 26{,}67 = 693{,}33\;\text{cm}^3$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Oberfläche $A_O$.</span></p>
+      <p class="step-work">$h_s = \sqrt{10^2+\left(\frac{12-4}{2}\right)^2} = \sqrt{100+16} = \sqrt{116} \approx 10{,}77\;\text{cm}$<br>
+        $A_G = 144\;\text{cm}^2,\; A_D = 16\;\text{cm}^2,\; A_M = 2(12+4)\cdot\sqrt{116} = 32\sqrt{116}$<br>
+        $A_O = 144 + 16 + 32\sqrt{116} \approx 504{,}5\;\text{cm}^2$</p>
+      <p class="step-row"><span class="step-label">4</span><span class="step-title">Volumenanteil.</span></p>
+      <p class="step-work">$\frac{V_{\text{Pyr}}}{V_{\text{ges}}} = k^3 = \left(\frac{1}{3}\right)^3 = \frac{1}{27} \approx 3{,}7\%$<br>
+        Obwohl das Pyramidion $\frac{1}{3}$ der Höhe einnimmt, hat es nur $\frac{1}{27}$ des Volumens – weil Volumen kubisch mit dem Ähnlichkeitsfaktor skaliert.</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Mix-2b: Fehler finden -->
+<div class="task">
+  <h3>Aufgabe 23: Fehler finden – Oberfläche eines Stumpfes <span class="badge abii">AB II</span></h3>
+  <p>Ein Mitschüler berechnet die Oberfläche eines Pyramidenstumpfes ($a_1=10$, $a_2=4$, $h=8$) so:</p>
+  <p style="background:#fff3e0;padding:0.5rem 0.8rem;border-left:3px solid #ff9800;border-radius:0 4px 4px 0;font-size:0.92rem;">
+    „$h_s = \sqrt{8^2 + 10^2} = \sqrt{164} \approx 12{,}81\;\text{cm}$"
+  </p>
+  <p>Finden und korrigieren Sie den Fehler.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">Was genau wird unter der Wurzel für $h_s$ eingesetzt? Vergleiche mit der Formel im Spickzettel.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Lösung</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">!</span><span class="step-title">Fehler:</span></p>
+      <p class="step-work">Der Mitschüler hat $a_1 = 10$ statt $\frac{a_1 - a_2}{2} = \frac{10-4}{2} = 3$ eingesetzt.</p>
+      <p class="step-row"><span class="step-label">✓</span><span class="step-title">Korrekt:</span></p>
+      <p class="step-work">$$h_s = \sqrt{8^2 + 3^2} = \sqrt{64 + 9} = \sqrt{73} \approx 8{,}54\;\text{cm}$$</p>
+    </div>
+  </details>
+</div>
+
+<!-- Aufgabe Mix-3 -->
+<div class="task">
+  <h3>Aufgabe 24: Reflexionsaufgabe – kritische Aussage prüfen <span class="badge abiii">AB III</span></h3>
+  <p>Ein Schüler behauptet: <em>„Wenn man eine Pyramide in einem Drittel ihrer Höhe (von oben) schneidet, hat der Stumpf zwei Drittel des Gesamtvolumens."</em></p>
+  <p>Überprüfen Sie diese Aussage rechnerisch und beurteilen Sie, ob sie stimmt. Begründen Sie Ihr Ergebnis mit der Ähnlichkeitsbeziehung.</p>
+  <details class="hint">
+    <summary>💡 Tipp</summary>
+    <div class="hint-body">„Ein Drittel von oben" bedeutet: Das Pyramidion hat die Höhe $h/3$ und den Ähnlichkeitsfaktor $k = 1/3$. Berechne $V_{\text{Pyr}} = k^3 \cdot V$.</div>
+  </details>
+  <details class="steps">
+    <summary>📋 Musterlösung</summary>
+    <div class="steps-body">
+      <p class="step-row"><span class="step-label">1</span><span class="step-title">Volumen des Pyramidions.</span></p>
+      <p class="step-work">$k = \frac{1}{3}$, also $V_{\text{Pyr}} = \left(\frac{1}{3}\right)^3 \cdot V = \frac{1}{27}\cdot V$</p>
+      <p class="step-row"><span class="step-label">2</span><span class="step-title">Volumen des Stumpfes.</span></p>
+      <p class="step-work">$V_{\text{Stumpf}} = V - \frac{1}{27}V = \frac{26}{27}V \approx 96{,}3\%\cdot V$</p>
+      <p class="step-row"><span class="step-label">3</span><span class="step-title">Fazit.</span></p>
+      <p class="step-work">Die Aussage ist <strong>falsch</strong>. Der Stumpf hat $\frac{26}{27}$ (≈ 96,3%), nicht $\frac{2}{3}$ des Volumens. Die Volumenverteilung folgt dem Kubikgesetz – lineare Höhenverhältnisse übertragen sich kubisch auf das Volumen.</p>
+    </div>
+  </details>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TIPPS                                                        -->
+<!-- ============================================================ -->
+<section class="topic" id="tipps">
+<h2>7 · Last-Minute-Tipps für die Klassenarbeit</h2>
+
+<div class="tip-box">
+  <h3>🕐 Zeitmanagement (90 Minuten)</h3>
+  <p>Plane ca. <strong>25 Min.</strong> für die Koordinatenaufgaben und <strong>55–60 Min.</strong> für die Stereometrie-/Trigonometrieaufgaben. Starte immer mit dem, was du sicher kannst – das gibt Punkte und Sicherheit.</p>
+</div>
+
+<div class="tip-box">
+  <h3>✏️ Typische Fehlerquellen</h3>
+  <ul style="padding-left:1.3rem; margin-top:0.4rem;">
+    <li><strong>Strahlensatz falsch angesetzen:</strong> Das Pyramidion hat die Höhe $h - h_{\text{Schnitt}}$, nicht $h_{\text{Schnitt}}$!</li>
+    <li><strong>Schräghöhe vs. Seitenhöhe vs. Seitenkante:</strong> Diese drei sind verschieden! Seitenhöhe $h_s$ → Mitte der Grundkante; Seitenkante $s_K$ → Ecke der Grundfläche.</li>
+    <li><strong>Kosinussatz:</strong> Die gesuchte Seite/der gesuchte Winkel muss immer <em>gegenüber</em> dem bekannten Winkel / der bekannten Seite stehen.</li>
+    <li><strong>Verbindungsflächen:</strong> Bei zusammengesetzten Körpern niemals die Trennfläche zur Oberfläche zählen – sie liegt im Inneren!</li>
+    <li><strong>Kegelstumpf-Stumpfformel:</strong> Die Stumpfformel gilt für Pyramidenstumpf <em>und</em> Kegelstumpf – nur das $\pi$ und $r^2$ statt $a^2$ beachten.</li>
+    <li><strong>Halbkugel-Oberfläche:</strong> Nur die gewölbte Fläche $2\pi r^2$, wenn die Grundfläche eine Verbindungsfläche ist. Steht die Halbkugel frei: $+\pi r^2$.</li>
+    <li><strong>Spiegelung:</strong> Nur die Koordinate negieren, die senkrecht zur Spiegelungsebene steht – die anderen zwei bleiben unverändert.</li>
+    <li><strong>WTR-Modus:</strong> Immer im Gradmodus ($°$) rechnen!</li>
+  </ul>
+</div>
+
+<div class="tip-box">
+  <h3>💻 Visualisierung zum Üben</h3>
+  <p>Nutze <strong>GeoGebra 3D</strong> (<a href="https://www.geogebra.org/3d" target="_blank" style="color:#1565c0;">geogebra.org/3d</a>), um Punkte im Koordinatensystem einzugeben und Körper zu betrachten. Schrägbilder, Schnitte und Spiegelungen werden so greifbar.</p>
+</div>
+
+<div class="tip-box">
+  <h3>✅ Checkliste vor der Abgabe</h3>
+  <ul style="padding-left:1.3rem; margin-top:0.4rem;">
+    <li>Habe ich alle Zwischenschritte aufgeschrieben?</li>
+    <li>Sind Ergebnisse mit Einheiten (cm, cm², cm³) versehen?</li>
+    <li>Habe ich das Volumen des Stumpfes auf zwei Weisen berechnet (Differenz + Stumpfformel)?</li>
+    <li>Sind alle Winkel in der Winkelsummenprobe geprüft?</li>
+    <li>Habe ich bei Koordinatenaufgaben Hilfslinien im Schrägbild eingezeichnet?</li>
+  </ul>
+</div>
+</section>
+
+</main>
+
+<footer>
+  Lernpfad Mathematik Klasse 10 &nbsp;·&nbsp; Ernst-Barlach-Gymnasium Schönberg &nbsp;·&nbsp; Schuljahr 2025/26
+</footer>
+
+</body>
+</html>
